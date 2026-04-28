@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Light Of Life Chapel | A Global Dimension</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#003366">
+<link rel="apple-touch-icon" href="logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --primary-red: #cc0000;
+            --navy: #001a33;
+            --light-gray: #f4f7f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #fff; color: #333; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: #fff; border-bottom: 2px solid var(--primary-blue);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 45px; width: auto; border-radius: 4px; }
+        .logo-text { color: var(--primary-blue); font-weight: 900; font-size: 1.1rem; }
+        .menu-trigger { font-size: 1.5rem; color: var(--primary-blue); cursor: pointer; }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed; top: 0; right: 0; width: 300px; height: 100%;
+            background: var(--navy); z-index: 2000; padding: 60px 30px;
+            transform: translateX(100%); transition: 0.4s;
+        }
+        .sidebar.open { transform: translateX(0); }
+        .close-sidebar { position: absolute; top: 20px; right: 25px; color: #fff; font-size: 2rem; cursor: pointer; }
+        .side-links { list-style: none; margin-top: 40px; }
+        .side-links li { margin-bottom: 25px; }
+        .side-links a { color: #fff; text-decoration: none; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; }
+
+        /* HERO VIDEO */
+        .hero { height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; }
+        #hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .hero-text { position: relative; z-index: 10; text-align: center; color: #fff; }
+        .hero-text h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 900; }
+        .hero-text p { color: var(--primary-red); letter-spacing: 6px; font-weight: 700; text-transform: uppercase; }
+
+        /* PILLARS SECTION */
+        .pillars-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 60px 5%;
+            background: #fff;
+        }
+
+        .pillar-card {
+            background: #f9f9f9;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .pillar-card:hover { transform: translateY(-10px); }
+        .pillar-card i { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 20px; }
+        .pillar-card h3 { font-weight: 800; letter-spacing: 1px; margin-bottom: 15px; color: #222; }
+        .pillar-card p { font-size: 0.95rem; line-height: 1.6; color: #555; }
+
+        /* IMAGE SLIDER */
+        .slider-sec { height: 65vh; width: 100%; }
+        .slider-sec img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* EVENTS */
+        .event-section { padding: 80px 5%; background: #fff; text-align: center; }
+        .event-container { max-width: 600px; margin: 0 auto; }
+        .event-flyer { width: 100%; border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); margin-bottom: 30px; }
+        .event-title { font-size: 1.8rem; font-weight: 900; color: var(--primary-blue); margin-bottom: 10px; }
+        .event-subtitle { color: var(--primary-red); font-weight: 700; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 25px; display: block; text-transform: uppercase; }
+        .countdown-wrap { display: flex; justify-content: center; gap: 10px; }
+        .count-box { background: var(--light-gray); padding: 15px; border-radius: 10px; min-width: 80px; }
+        .count-box h3 { font-size: 1.5rem; font-weight: 900; color: var(--primary-blue); }
+        .count-box span { font-size: 0.6rem; text-transform: uppercase; font-weight: 600; color: #777; }
+
+        /* SERMONS */
+        .sermon-section { padding: 100px 5%; background: #f9f9f9; text-align: center; }
+        .sermon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px; }
+        .sermon-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: left; }
+        .sermon-card img { width: 100%; height: 180px; object-fit: cover; }
+        .sermon-content { padding: 20px; }
+        .sermon-content h3 { color: var(--primary-blue); font-size: 1rem; font-weight: 800; }
+        .sermon-actions { margin-top: 10px; }
+        .sermon-actions a { display: inline-block; margin-right: 10px; font-size: 0.75rem; font-weight: 700; color: var(--primary-red); text-decoration: none; }
+        
+        /* LEADERS */
+        .pastors-section { padding: 100px 5%; text-align: center; background: #fff; overflow: hidden; }
+        .section-tag { color: var(--primary-red); font-weight: 800; font-size: 0.85rem; letter-spacing: 4px; display: block; margin-bottom: 10px; text-transform: uppercase; }
+        .section-title { color: var(--primary-blue); font-size: 2.2rem; font-weight: 900; margin-bottom: 40px; }
+        .pastors-slider { position: relative; max-width: 400px; margin: 0 auto; }
+        .pastor-card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 45px rgba(0,0,0,0.1); border: 1px solid #eee; }
+        .pastor-pic { width: 100%; height: 450px; overflow: hidden; }
+        .pastor-pic img { width: 100%; height: 100%; object-fit: cover; }
+        .pastor-info { padding: 30px 20px; text-align: center; }
+        .pastor-info h3 { color: var(--primary-blue); font-size: 1.4rem; font-weight: 900; margin-bottom: 5px; }
+        .pastor-info p { color: var(--primary-red); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .pastor-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--primary-blue); color: #fff; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; border: none; }
+        .prev-pastor { left: -60px; }
+        .next-pastor { right: -60px; }
+
+        /* GIVING */
+        .giving-box { max-width: 550px; margin: 80px auto; background: var(--light-gray); padding: 50px; border-radius: 20px; text-align: center; }
+        .acc-wrap { display: flex; align-items: center; justify-content: center; gap: 15px; background: #fff; padding: 15px; border-radius: 12px; margin: 20px 0; border: 1px solid #ddd; }
+        .acc-number { font-weight: 900; font-size: 1.8rem; color: var(--primary-blue); }
+        .copy-btn { background: var(--primary-blue); color: #fff; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+        /* ANTHEM MODAL */
+        .anthem-section { padding: 60px 5%; text-align: center; }
+        .anthem-toggle-btn { background: var(--primary-red); color: #fff; padding: 18px 45px; border-radius: 50px; font-weight: 800; border: none; cursor: pointer; }
+        .lyrics-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .lyrics-modal.show { display: flex; }
+        .lyrics-content { background: #fff; padding: 40px; border-radius: 20px; max-width: 500px; width: 100%; text-align: center; position: relative; }
+        .close-lyrics { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; }
+
+       /* PROFESSIONAL MEGA FOOTER */
+.footer {
+    background: #000d1a;
+    color: #fff;
+    padding: 80px 5% 30px;
+    border-top: 4px solid var(--primary-red);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.footer-box h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.footer-box h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-red);
+}
+
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a { 
+    color: #bbb; 
+    text-decoration: none; 
+    transition: 0.3s; 
+    font-size: 0.9rem;
+}
+.footer-links a:hover { color: #fff; padding-left: 5px; }
+
+.social-icons { display: flex; gap: 15px; margin-top: 20px; }
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.4s;
+}
+.social-icons a:hover { background: var(--primary-red); transform: translateY(-5px); }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 60px;
+    padding-top: 30px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+        @media (max-width: 600px) {
+            .prev-pastor { left: 10px; }
+            .next-pastor { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo-area">
+            <img src="logo.png" id="dbLogo" class="logo-img" alt="LOGO">
+            <span class="logo-text">LIGHT <span style="color:var(--primary-red)">OF LIFE</span></span>
+        </a>
+        <div class="menu-trigger" onclick="toggleSidebar()"><i class="fas fa-bars-staggered"></i></div>
+    </nav>
+
+    <div class="sidebar" id="sideNav">
+        <div class="close-sidebar" onclick="toggleSidebar()">&times;</div>
+        <ul class="side-links">
+            <li><a href="#home" onclick="toggleSidebar()">Home</a></li>
+            <li><a href="#events" onclick="toggleSidebar()">Events</a></li>
+            <li><a href="#sermons" onclick="toggleSidebar()">Sermons</a></li>
+            <li><a href="#leaders" onclick="toggleSidebar()">Leaders</a></li>
+            <li><a href="#give" onclick="toggleSidebar()">Giving</a></li>
+        </ul>
+    </div>
+
+    <section id="home" class="hero">
+  <video id="hero-video" autoplay muted loop playsinline poster="chap.jpg">
+    <source id="dbHeroVideo" src="" type="video/mp4">
+</video>
+        </video>
+    <div class="hero-text">
+    <p>A PLACE OF ENCOUNTER</p> 
+    <h1 id="dbChurchName">LIGHT OF LIFE</h1>
+</div>
+    </section>
+
+    <section class="pillars-section">
+        <div class="pillar-card">
+            <i class="fas fa-scroll"></i>
+            <h3>THE MANDATE</h3>
+            <p id="displayMandate">Loading...</p>
+        </div>
+        <div class="pillar-card">
+            <i class="fas fa-eye"></i>
+            <h3>OUR VISION</h3>
+            <p id="displayVision">Loading...</p>
+        </div>
+        <div class="pillar-card">
+            <i class="fas fa-bullseye"></i>
+            <h3>OUR MISSION</h3>
+            <p id="displayMission">Loading...</p>
+        </div>
+    </section>
+
+    <div class="slider-sec">
+        <div class="swiper mainSlider">
+            <div class="swiper-wrapper" id="dbGallery"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <section id="events" class="event-section">
+        <div class="event-container">
+            <span class="event-subtitle">UPCOMING EVENT</span>
+            <h2 class="event-title" id="dbEventTitle">...</h2>
+            <img src="" id="dbEventFlyer" class="event-flyer" alt="Event Flyer">
+            <div id="timer-ui" class="countdown-wrap">
+                <div class="count-box"><h3 id="days">00</h3><span>Days</span></div>
+                <div class="count-box"><h3 id="hours">00</h3><span>Hrs</span></div>
+                <div class="count-box"><h3 id="mins">00</h3><span>Min</span></div>
+                <div class="count-box"><h3 id="secs">00</h3><span>Sec</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sermons" class="sermon-section">
+        <span class="section-tag">MESSAGES</span>
+        <h2 class="section-title">Latest Sermons</h2>
+        <div id="sermonContainer" class="sermon-grid"></div>
+    </section>
+
+    <section id="leaders" class="pastors-section">
+        <span class="section-tag">SPIRITUAL COVERING</span>
+        <h2 class="section-title">Our Leaders</h2>
+        <div class="pastors-slider">
+            <div class="swiper pastorSwiper">
+                <div class="swiper-wrapper" id="dbPastors"></div>
+            </div>
+            <button class="pastor-btn prev-pastor"><i class="fas fa-chevron-left"></i></button>
+            <button class="pastor-btn next-pastor"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section id="give" class="giving-box">
+        <h2 style="color:var(--primary-blue); font-weight:900;">Partnership</h2>
+        <div class="acc-wrap">
+            <span class="acc-number" id="dbAccNum">0000000000</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyAccount()">COPY</button>
+        </div>
+        <p id="dbBankDetails" style="font-weight:800; color:var(--primary-red); font-size:0.8rem;">...</p>
+    </section>
+
+    <section class="anthem-section">
+        <button class="anthem-toggle-btn" onclick="toggleAnthem()">SEE OUR ANTHEM</button>
+    </section>
+
+    <div class="lyrics-modal" id="anthemModal">
+        <div class="lyrics-content">
+            <span class="close-lyrics" onclick="toggleAnthem()">&times;</span>
+            <h2 style="color:var(--primary-red); margin-bottom:20px;">CHAPEL ANTHEM</h2>
+            <p id="dbAnthem" style="font-style:italic; line-height:2; white-space:pre-line;">Loading...</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h2 style="color:#fff; font-weight:900; margin-bottom:15px;">LIGHT <span style="color:var(--primary-red)">OF LIFE</span></h2>
+            <p style="color:#bbb; font-size:0.85rem; line-height:1.8;">
+                Illuminating hearts with the word of life, shattering darkness, and empowering a generation to walk in divine heritage.
+            </p>
+            <div class="social-icons">
+                <a href="#https://www.facebook.com/profile.php?id=61558433007815"><i class="fab fa-facebook-f"></i></a>
+                <a href="#https://www.instagram.com/lightoflifecustech?igsh=MTNyYWJoNGNwcjZ2dQ=="><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#https://vm.tiktok.com/ZS9NQsKkw4x6N-Wbffd/"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Upcoming Events</a></li>
+                <li><a href="#sermons">Recent Messages</a></li>
+                <li><a href="#leaders">Our Leadership</a></li>
+                <li><a href="#give">Online Giving</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+                <li><a href="mailto:info@lightoflifechapel.org"><i class="fas fa-envelope" style="margin-right:10px; color:var(--primary-red)"></i> custechlightoflifechapel@gmail.com</a></li>
+                <li><a href="#"><i class="fas fa-location-dot" style="margin-right:10px; color:var(--primary-red)"></i> Light of life Chapel, Osara, Adavi, Kogi State, Nigeria</a></li>
+                <li><a href="tel:+2348053276394"><i class="fas fa-phone" style="margin-right:10px; color:var(--primary-red)"></i> +2348053276394</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 LIGHT OF LIFE CHAPEL. ALL RIGHTS RESERVED.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+    initializeFirestore,
+    doc,
+    onSnapshot,
+    collection,
+    CACHE_SIZE_UNLIMITED
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyATo6GtoOYLpEH5g_TFex_9yhyuJz4_kzY",
+    authDomain: "mygee-b2c05.firebaseapp.com",
+    projectId: "mygee-b2c05",
+    storageBucket: "mygee-b2c05.firebasestorage.app",
+    messagingSenderId: "200717246624",
+    appId: "1:200717246624:web:4c185bd81d39b1164929c5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = initializeFirestore(app, {
+    experimentalForceLongPolling: true,
+    cacheSizeBytes: CACHE_SIZE_UNLIMITED
+});
+
+let mainSwiperInstance;
+let pastorSwiperInstance;
+
+onSnapshot(doc(db, "churchData", "settings"), (docSnap) => {
+    if (docSnap.exists()) {
+        const data = docSnap.data();
+
+        if (data.churchName) document.getElementById("dbChurchName").innerText = data.churchName;
+        if (data.mandate) {
+            
+            document.getElementById("displayMandate").innerText = data.mandate;
+        }
+        if (data.vision) document.getElementById("displayVision").innerText = data.vision;
+        if (data.mission) document.getElementById("displayMission").innerText = data.mission;
+        
+        if (data.anthem) document.getElementById("dbAnthem").innerText = data.anthem;
+        if (data.logoUrl) document.getElementById("dbLogo").src = data.logoUrl;
+
+        if (data.heroVideoUrl) {
+            const vid = document.getElementById("hero-video");
+            const source = document.getElementById("dbHeroVideo");
+            if(source.src !== data.heroVideoUrl) {
+                source.src = data.heroVideoUrl;
+                vid.load();
+            }
+        }
+
+        if (data.galleryImages) {
+            document.getElementById("dbGallery").innerHTML = data.galleryImages.map(url => `
+                <div class="swiper-slide"><img src="${url}" style="width:100%;height:100%;object-fit:cover;"></div>
+            `).join("");
+        }
+
+        if (data.eventTitle) document.getElementById("dbEventTitle").innerText = data.eventTitle;
+        if (data.eventFlyerUrl) document.getElementById("dbEventFlyer").src = data.eventFlyerUrl;
+        if (data.eventDate) startCountdown(data.eventDate);
+        if (data.accountNumber) document.getElementById("dbAccNum").innerText = data.accountNumber;
+
+        if (data.bankName) {
+            document.getElementById("dbBankDetails").innerText = `${data.bankName} | ${data.accountName || ""}`;
+        }
+
+        if (data.pastors) {
+            document.getElementById("dbPastors").innerHTML = data.pastors.map(p => `
+                <div class="swiper-slide">
+                    <div class="pastor-card">
+                        <div class="pastor-pic"><img src="${p.imageUrl}"></div>
+                        <div class="pastor-info">
+                            <h3>${p.name}</h3>
+                            <p>${p.title}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        initSliders();
+    }
+});
+
+/* REPLACE YOUR SERMON SECTION WITH THIS FINAL COMPATIBLE VERSION */
+onSnapshot(collection(db, "sermons"), (snapshot) => {
+    const container = document.getElementById("sermonContainer");
+    if (!container) return;
+    container.innerHTML = "";
+    
+    snapshot.forEach(docSnap => {
+        const sermon = docSnap.data();
+        let rawLink = sermon.downloadUrl || "";
+        let finalLink = "#";
+
+        if (rawLink.includes("drive.google.com")) {
+            const fileId = rawLink.split('/d/')[1]?.split('/')[0] || rawLink.split('id=')[1]?.split('&')[0];
+            if (fileId) {
+                finalLink = `https://drive.google.com/uc?export=download&id=${fileId}`;
+            }
+        } else {
+            finalLink = rawLink;
+        }
+
+        container.innerHTML += `
+            <div class="sermon-card">
+                <img src="${sermon.thumbnail || 'https://via.placeholder.com/300?text=Sermon'}">
+                <div class="sermon-content">
+                    <h3>${sermon.title || 'Untitled'}</h3>
+                    <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">${sermon.preacher || ''}</p>
+                    <div class="sermon-actions">
+                         <a href="${finalLink}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            style="display:inline-block; cursor:pointer; text-decoration:none; color:var(--primary-red); font-weight:800; font-size:0.75rem; border:1px solid var(--primary-red); padding:10px 20px; border-radius:5px;">
+                            <i class="fas fa-download"></i> DOWNLOAD
+                         </a>
+                    </div>
+                </div>
+            </div>`;
+    });
+});
+/* THE LOGIC THAT FORCES THE DOWNLOAD */
+window.downloadSermon = async (url, title) => {
+    if (url === "#") return alert("No link available");
+    
+    // Show a small notification so the user knows it's working
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PREPARING...';
+
+    try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = `${title}.mp3`; // This forces the file name
+        document.body.appendChild(a);
+        a.click();
+        
+        window.URL.revokeObjectURL(blobUrl);
+        btn.innerHTML = originalText;
+    } catch (error) {
+        // If the direct fetch fails (due to Google security), fallback to opening in a new tab
+        window.open(url, '_blank');
+        btn.innerHTML = originalText;
+    }
+};
+
+function initSliders() {
+    if (mainSwiperInstance) mainSwiperInstance.destroy(true, true);
+    mainSwiperInstance = new Swiper(".mainSlider", {
+        loop: true,
+        grabCursor: true,
+        effect: "cube",
+        speed: 800,
+        autoplay: { delay: 2500, disableOnInteraction: false },
+        cubeEffect: { shadow: true, slideShadows: true, shadowOffset: 20, shadowScale: 0.94 }
+    });
+
+    if (pastorSwiperInstance) pastorSwiperInstance.destroy(true, true);
+    pastorSwiperInstance = new Swiper(".pastorSwiper", {
+        loop: true,
+        speed: 1500,
+        effect: "coverflow",
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 1,
+        autoplay: { delay: 2500, disableOnInteraction: false },
+        coverflowEffect: { rotate: 35, stretch: 0, depth: 250, modifier: 1, slideShadows: true },
+        navigation: { nextEl: ".next-pastor", prevEl: ".prev-pastor" },
+        breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+    });
+}
+
+window.toggleSidebar = () => document.getElementById("sideNav").classList.toggle("open");
+window.toggleAnthem = () => document.getElementById("anthemModal").classList.toggle("show");
+window.copyAccount = () => {
+    navigator.clipboard.writeText(document.getElementById("dbAccNum").innerText);
+    alert("Account Number Copied!");
+};
+
+function startCountdown(dateStr) {
+    const target = new Date(dateStr).getTime();
+    const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+        if (diff > 0) {
+            document.getElementById("days").innerText = Math.floor(diff / 86400000).toString().padStart(2, "0");
+            document.getElementById("hours").innerText = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, "0");
+            document.getElementById("mins").innerText = Math.floor((diff % 3600000) / 60000).toString().padStart(2, "0");
+            document.getElementById("secs").innerText = Math.floor((diff % 60000) / 1000).toString().padStart(2, "0");
+        } else { clearInterval(timer); }
+    }, 1000);
+}
+// Register the Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('Service Worker Registered'))
+      .catch(err => console.log('Service Worker Failed', err));
+  });
+}
+</script>
+</body>
+</html>
