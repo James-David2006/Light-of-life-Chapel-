@@ -7,7 +7,7 @@ profiles, and community outreach resources to a global audience.
 ---
 
 ## 🌐 Live Site
-🔗 [Add your live URL here]
+🔗 [https://lightoflifechapel.vercel.app]
 
 ---
 
@@ -27,7 +27,7 @@ profiles, and community outreach resources to a global audience.
 | Markup | HTML5 (Semantic) |
 | Styling | CSS3 |
 | Scripting | Vanilla JavaScript |
-| Deployment | Netlify / GitHub Pages |
+| Deployment | Vercel / GitHub Pages |
 
 ---
 
