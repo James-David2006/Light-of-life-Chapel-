@@ -27,7 +27,7 @@ profiles, and community outreach resources to a global audience.
 | Markup | HTML5 (Semantic) |
 | Styling | CSS3 |
 | Scripting | Vanilla JavaScript |
-| Deployment | Vercel / GitHub Pages |
+| Deployment | Vercel |
 
 ---
 
