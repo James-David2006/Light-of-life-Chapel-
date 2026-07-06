@@ -7,7 +7,7 @@ profiles, and community outreach resources to a global audience.
 ---
 
 ## 🌐 Live Site
-🔗 [https://lightoflifechapel.vercel.app]
+🔗 https://lightoflifechapel.vercel.app
 
 ---
 
